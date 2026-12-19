@@ -142,7 +142,7 @@ function App() {
   }
 
   const chosenFood = foods.find((food) => food.id === selectedFood)
-  const categories = ['All', 'Breakfast', 'Protein', 'Grains', 'Fruits', 'Dairy', 'Snacks', 'Nuts', 'Sides']
+  const categories = ['All', 'Breakfast', 'Grains', 'Protein', 'Dairy', 'Vegetables', 'Fruits', 'Nuts', 'Snacks', 'Indian meals', 'Sides', 'Beverages']
 
   if (!session) {
     return (
