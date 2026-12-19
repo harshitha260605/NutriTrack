@@ -3,7 +3,7 @@ import './App.css'
 import AuthScreen from './components/AuthScreen'
 
 import { apiRequest as request } from './lib/api'
-import { getLocalDateString } from './lib/date'
+import { getLocalDateString, getLocalDayRange } from './lib/date'
 
 const today = getLocalDateString
 const emptySummary = { calories: 0, protein: 0, carbs: 0, fat: 0, fiber: 0, mealCount: 0 }
@@ -41,10 +41,11 @@ function App() {
   const loadDashboard = useCallback(async () => {
     if (!token) return
     try {
-      const date = encodeURIComponent(selectedDate)
+      const range = getLocalDayRange(selectedDate)
+      const params = new URLSearchParams({ ...range, date: selectedDate })
       const [mealData, summaryData] = await Promise.all([
-        request(`/api/meals?date=${date}`, { token }),
-        request(`/api/meals/summary?date=${date}`, { token }),
+        request(`/api/meals?${params}`, { token }),
+        request(`/api/meals/summary?${params}`, { token }),
       ])
       setMeals(mealData.meals || [])
       setSummary(summaryData.totals || emptySummary)
