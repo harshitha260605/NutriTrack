@@ -165,23 +165,32 @@ npm run build
 
 ## CodeZero AI development experience
 
-CodeZero was used as a development assistant for focused authentication-security work. Its suggestions were reviewed against the implementation and verified through code inspection and application testing.
+CodeZero was used as an AI development assistant during the initial NutriTrack build and later authentication-focused work. The developer reviewed generated code and checked the application independently rather than treating AI output as automatically correct.
 
-### Activity 1: Authentication security review
+### Activity 1: Initial MERN project setup
 
-- **Task:** Ask CodeZero to review the registration and login flow for common security and validation weaknesses.
-- **How it helped:** It was used to examine the authentication flow and identify areas needing stronger input checks and safer handling of credentials and authentication.
-- **Independent verification:** The resulting authentication code was reviewed. Registration and login were exercised in the running application, including successful sign-in and separate user sessions.
-- **Outcome:** The authentication flow uses bcryptjs password hashing, input validation, JWT-based sessions, and generic invalid-credential responses.
+- **Task:** Use CodeZero to help establish the initial NutriTrack application as a MERN-stack project.
+- **How it helped:** Assisted with the starting project structure and the initial frontend/backend setup.
+- **Independent verification:** The project was subsequently run and developed locally. The React client, Express API, and MongoDB connection were checked as the application took shape.
+- **Outcome:** Established the starting point for the NutriTrack MERN application. This entry describes the initial setup at a high level; it does not claim that CodeZero independently completed every feature in the final application.
 
-### Activity 2: Authentication security hardening
+### Activity 2: Authentication security review
 
-- **Task:** Use CodeZero to help improve the authentication implementation after the review.
-- **How it helped:** It assisted with authentication hardening, including password handling, token verification, and limiting repeated authentication attempts.
-- **Independent verification:** The authentication implementation and JWT middleware were inspected. The application was run locally and account-specific meal data was checked with two separate accounts.
-- **Outcome:** Passwords are hashed with bcryptjs, protected API routes verify JWTs, and registration/login endpoints use rate limiting.
+- **Task:** Ask CodeZero to review the registration and login flow for security and validation weaknesses, including password handling, JWT use, duplicate accounts, and error handling.
+- **How it helped:** Helped inspect the authentication implementation and identify areas requiring attention.
+- **Independent verification:** The authentication code was reviewed, and registration and login were exercised in the running application.
+- **Outcome:** The authentication flow was checked for password hashing, input validation, and safe authentication responses.
 
-Only these two CodeZero activities are listed because these are the activities completed and verified during development. Other application implementation and testing work is not attributed to CodeZero.
+### Activity 3: Authentication security hardening
+
+- **Task:** Use CodeZero's review to guide improvements to the authentication implementation.
+- **How it helped:** Assisted with reviewing password handling, token verification, and protection against repeated authentication attempts.
+- **Independent verification:** The authentication controller and JWT middleware were inspected. The application was run locally, and account-specific meal data was checked using separate accounts.
+- **Outcome:** The application uses bcryptjs password hashing, JWT verification for protected routes, and rate limiting on authentication endpoints.
+
+### Additional attempt: Project-level development prompt
+
+A larger prompt was submitted to continue NutriTrack development, but the CodeZero daily request limit was reached before the task could be completed. This is documented as an interrupted attempt, not as a completed development activity. The later application implementation and testing are not attributed to this interrupted request.
 
 ## Testing performed
 
