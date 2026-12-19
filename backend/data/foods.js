@@ -129,17 +129,16 @@ const foods = [
   ["buttermilk-spiced","Spiced buttermilk","Beverages","1 glass (250 ml)",65,3,7,2,0]
 ];
 
-const [idKey, nameKey, categoryKey, servingKey, caloriesKey, proteinKey, carbsKey, fatKey, fiberKey] =
-  ["id", "name", "category", "serving", "calories", "protein", "carbs", "fat", "fiber"];
-
-module.exports = foods.map((item) => ({
-  [idKey]: item[0],
-  [nameKey]: item[1],
-  [categoryKey]: item[2],
-  [servingKey]: item[3],
-  [caloriesKey]: item[4],
-  [proteinKey]: item[5],
-  [carbsKey]: item[6],
-  [fatKey]: item[7],
-  [fiberKey]: item[8]
-}));
+module.exports = foods.map(
+  ([id, name, category, serving, calories, protein, carbs, fat, fiber]) => ({
+    id,
+    name,
+    category,
+    serving,
+    calories,
+    protein,
+    carbs,
+    fat,
+    fiber
+  })
+);
