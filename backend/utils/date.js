@@ -16,8 +16,6 @@ const getDateRange = (startValue, endValue) => {
   }
 
   const duration = end.getTime() - start.getTime();
-  const oneDay = 24 * 60 * 60 * 1000;
-
   if (duration < 22 * 60 * 60 * 1000 || duration > 26 * 60 * 60 * 1000) {
     return null;
   }
