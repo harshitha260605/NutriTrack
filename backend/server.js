@@ -36,7 +36,7 @@ app.use(cors({
     return callback(new Error("Origin not allowed by CORS"));
   }
 }));
-app.use(express.json());
+app.use(express.json({ limit: "10kb" }));
 
 app.get("/", (req, res) => {
   res.json({ message: "NutriTrack API is running" });
