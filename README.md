@@ -21,6 +21,20 @@ NutriTrack is a MERN-stack nutrition diary. Users can create an account, search 
 - Authentication: JSON Web Tokens and bcryptjs.
 - Security middleware: Helmet, CORS, and express-rate-limit.
 
+## Screenshots
+
+### Login
+![NutriTrack login screen](client/public/screenshots/login.webp)
+
+### Registration
+![NutriTrack registration screen](client/public/screenshots/register.webp)
+
+### Overview dashboard
+![NutriTrack overview dashboard](client/public/screenshots/dashboard.webp)
+
+### Food diary
+![NutriTrack food diary](client/public/screenshots/food-diary.webp)
+
 ## Project structure
 
 ```text
@@ -36,7 +50,8 @@ NutriTrack/
     utils/            Date and nutrition helpers
     server.js          Express entry point
   client/
-    public/            Static assets
+    public/
+      screenshots/    Application screenshots
     src/
       components/      Authentication screen
       lib/              API and local-date helpers
@@ -175,6 +190,6 @@ Only these two CodeZero activities are listed because these are the activities c
 - Frontend production build: passed (`npm run build`).
 - Manual workflow checks: registration/login, food search, meal creation, serving updates and nutrition recalculation, meal deletion, date filtering, persistence after signing out and back in, and separation of meal diaries between two accounts.
 
-## Screenshots and demonstration
+## Demonstration
 
-Add current screenshots of the login/registration screen, overview dashboard, and food diary before final submission. No hosted demonstration URL is currently configured; the application can be run locally using the instructions above.
+No hosted demonstration URL is currently configured; the application can be run locally using the instructions above.
