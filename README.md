@@ -66,8 +66,8 @@ NutriTrack/
 | POST | `/api/auth/register` | Create an account | No |
 | POST | `/api/auth/login` | Sign in | No |
 | GET | `/api/foods` | List foods; supports `search` and `category` | No |
-| GET | `/api/meals?date=YYYY-MM-DD` | List the signed-in user's meals for a date | Yes |
-| GET | `/api/meals/summary?date=YYYY-MM-DD` | Calculate daily nutrition totals | Yes |
+| GET | `/api/meals?start=ISO&end=ISO` | List the signed-in user's meals for a date | Yes |
+| GET | `/api/meals/summary?start=ISO&end=ISO` | Calculate daily nutrition totals | Yes |
 | POST | `/api/meals` | Add a meal | Yes |
 | PUT | `/api/meals/:id` | Update a meal | Yes |
 | DELETE | `/api/meals/:id` | Delete a meal | Yes |
