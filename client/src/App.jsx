@@ -154,6 +154,7 @@ function App() {
         handleAuth={handleAuth}
         busy={busy}
         error={error}
+        setError={setError}
       />
     )
   }
