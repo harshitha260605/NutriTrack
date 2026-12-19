@@ -1,12 +1,11 @@
 const mongoose = require("mongoose");
 const Meal = require("../models/Meal");
 const foods = require("../data/foods");
-const { getUtcDayRange } = require("../utils/date");
+const { getDateRange } = require("../utils/date");
 
 const mealCategories = ["Breakfast", "Lunch", "Snacks", "Dinner"];
 const { calculateNutrition, isValidServings } = require("../utils/nutrition");
 
-const getDayRange = getUtcDayRange;
 
 exports.createMeal = async (req, res) => {
   try {
@@ -42,7 +41,7 @@ exports.createMeal = async (req, res) => {
 
 exports.getMeals = async (req, res) => {
   try {
-    const range = getDayRange(req.query.date);
+    const range = getDateRange(req.query.start, req.query.end);
     if (!range) return res.status(400).json({ message: "Invalid date" });
     const meals = await Meal.find({
       user: req.userId,
@@ -73,7 +72,7 @@ exports.getDailySummary = async (req, res) => {
       { $project: { _id: 0, calories: { $round: ["$calories", 2] }, protein: { $round: ["$protein", 2] }, carbs: { $round: ["$carbs", 2] }, fat: { $round: ["$fat", 2] }, fiber: { $round: ["$fiber", 2] }, mealCount: 1 } }
     ]);
     return res.status(200).json({
-      date: range.start.toISOString().slice(0, 10),
+      date: req.query.date || null,
       totals: totals[0] || { calories: 0, protein: 0, carbs: 0, fat: 0, fiber: 0, mealCount: 0 }
     });
   } catch (error) {
