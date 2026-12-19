@@ -196,7 +196,7 @@ function App() {
                 <label>MEAL TYPE<select value={mealCategory} onChange={(e) => setMealCategory(e.target.value)}>{['Breakfast', 'Lunch', 'Snacks', 'Dinner'].map((item) => <option key={item}>{item}</option>)}</select></label>
                 <label>SEARCH & SELECT FOOD<input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search foods…" /></label>
                 <div className="food-filter">{categories.map((cat) => <button type="button" key={cat} className={categoryFilter === cat ? 'filter-chip selected' : 'filter-chip'} onClick={() => setCategoryFilter(cat)}>{cat}</button>)}</div>
-                <label>FOOD ITEM<select value={selectedFood} onChange={(e) => setSelectedFood(e.target.value)}>{filteredFoods.map((food) => <option key={food.id} value={food.id}>{food.name} · {food.calories} kcal</option>)}</select></label>
+                <label>FOOD ITEM<select value={chosenFood?.id || ''} onChange={(e) => setSelectedFood(e.target.value)}>{filteredFoods.map((food) => <option key={food.id} value={food.id}>{food.name} · {food.calories} kcal</option>)}</select></label>
                 {chosenFood && <div className="food-preview"><div><strong>{chosenFood.name}</strong><small>{chosenFood.serving}</small></div><strong>{Math.round(chosenFood.calories * Number(servings || 0))} <small>kcal</small></strong></div>}
                 <label>SERVINGS<input type="number" min="0.25" max="20" step="0.25" value={servings} onChange={(e) => setServings(e.target.value)} /></label>
                 <button className="primary-btn full" disabled={busy || !chosenFood}>Add to food diary <span>→</span></button>
