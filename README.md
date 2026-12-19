@@ -6,7 +6,7 @@ NutriTrack is a MERN-stack nutrition diary. Users can create an account, search 
 
 - Account registration and login with hashed passwords.
 - JWT-protected meal endpoints.
-- Food search by name and category.
+- Search and filter a curated catalogue of 110 common foods, including Indian meals, grains, lentils, vegetables, fruits, dairy, protein foods, snacks, nuts, and drinks.
 - Meal logging with meal category and serving quantity.
 - Daily totals for calories, protein, carbohydrates, fat, and fiber.
 - Meal history for a selected date.
@@ -145,7 +145,7 @@ npm run build
 
 ## Current scope and limitations
 
-- The food catalogue is a curated local dataset, not a live nutrition-provider integration.
+- The food catalogue contains 110 curated entries with estimated values per serving. Recipes, brands, cooking oil, and portion sizes can change actual nutrition. It is not a live nutrition-provider integration.
 - Nutrition values are estimates per listed serving and should not be treated as medical advice.
 - The current daily goal is a fixed 2,000 kcal value in the frontend.
 - The app currently provides daily tracking; weekly reports and user-configurable goals are not part of the current implementation.
