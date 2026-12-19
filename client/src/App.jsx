@@ -4,6 +4,7 @@ import './App.css'
 import { apiRequest as request } from './lib/api'
 import { getLocalDateString } from './lib/date'
 
+const today = getLocalDateString
 const emptySummary = { calories: 0, protein: 0, carbs: 0, fat: 0, fiber: 0, mealCount: 0 }
 
 function App() {
