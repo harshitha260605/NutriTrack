@@ -5,3 +5,19 @@ export function getLocalDateString(date = new Date()) {
 
   return `${year}-${month}-${day}`;
 }
+
+export function getLocalDayRange(dateString) {
+  const start = new Date(`${dateString}T00:00:00`);
+
+  if (Number.isNaN(start.getTime()) || getLocalDateString(start) !== dateString) {
+    throw new Error("Invalid calendar date");
+  }
+
+  const end = new Date(start);
+  end.setDate(end.getDate() + 1);
+
+  return {
+    start: start.toISOString(),
+    end: end.toISOString()
+  };
+}
