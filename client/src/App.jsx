@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import './App.css'
+import AuthScreen from './components/AuthScreen'
 
 import { apiRequest as request } from './lib/api'
 import { getLocalDateString } from './lib/date'
@@ -143,37 +144,19 @@ function App() {
   const chosenFood = foods.find((food) => food.id === selectedFood)
   const categories = ['All', 'Breakfast', 'Protein', 'Grains', 'Fruits', 'Dairy', 'Snacks', 'Nuts', 'Sides']
 
-  if (!session) return (
-    <main className="auth-shell">
-      <section className="auth-brand">
-        <a className="brand" href="#"><span className="brand-mark">n</span> nutri<span>track</span></a>
-        <div className="auth-message">
-          <span className="eyebrow">SMALL STEPS. BETTER HABITS.</span>
-          <h1>Eat well.<br /><em>Feel better.</em></h1>
-          <p>A clearer picture of what you eat, one meal at a time.</p>
-          <div className="auth-stat"><span>●</span> Your food diary, made simple</div>
-        </div>
-        <span className="auth-foot">NUTRITION THAT FITS YOUR LIFE</span>
-      </section>
-      <section className="auth-panel">
-        <div className="auth-card">
-          <div className="mobile-brand"><span className="brand-mark">n</span> nutri<span>track</span></div>
-          <span className="eyebrow">{authMode === 'login' ? 'WELCOME BACK' : 'GET STARTED'}</span>
-          <h2>{authMode === 'login' ? 'Sign in to your account' : 'Create your account'}</h2>
-          <p className="muted">{authMode === 'login' ? 'Pick up where you left off.' : 'Start building a healthier relationship with food.'}</p>
-          <form onSubmit={handleAuth} className="auth-form">
-            {authMode === 'register' && <label>Full name<input required value={authForm.name} onChange={(e) => setAuthForm({ ...authForm, name: e.target.value })} placeholder="Your name" /></label>}
-            <label>Email address<input required type="email" value={authForm.email} onChange={(e) => setAuthForm({ ...authForm, email: e.target.value })} placeholder="you@example.com" /></label>
-            <label>Password<input required minLength="8" type="password" value={authForm.password} onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })} placeholder="At least 8 characters" /></label>
-            <button className="primary-btn full" disabled={busy}>{busy ? 'Please wait…' : authMode === 'login' ? 'Sign in' : 'Create account'} <span>→</span></button>
-          </form>
-          {error && <p className="alert error">{error}</p>}
-          <p className="switch-auth">{authMode === 'login' ? "Don't have an account?" : 'Already have an account?'} <button onClick={() => { setAuthMode(authMode === 'login' ? 'register' : 'login'); setError('') }}>{authMode === 'login' ? 'Create one' : 'Sign in'}</button></p>
-          <p className="secure-note">Your nutrition data is private to your account.</p>
-        </div>
-      </section>
-    </main>
-  )
+  if (!session) {
+    return (
+      <AuthScreen
+        authMode={authMode}
+        setAuthMode={setAuthMode}
+        authForm={authForm}
+        setAuthForm={setAuthForm}
+        handleAuth={handleAuth}
+        busy={busy}
+        error={error}
+      />
+    )
+  }
 
   return (
     <div className="app-shell">
