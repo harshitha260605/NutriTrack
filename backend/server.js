@@ -21,7 +21,21 @@ if (!process.env.FRONTEND_URL || process.env.FRONTEND_URL.trim() === "") {
 }
 
 app.use(helmet());
-app.use(cors({ origin: process.env.FRONTEND_URL }));
+const allowedOrigins = new Set([
+  process.env.FRONTEND_URL.replace(/\/$/, ""),
+  ...(process.env.NODE_ENV !== "production"
+    ? ["http://localhost:5173", "http://127.0.0.1:5173"]
+    : [])
+]);
+
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.has(origin.replace(/\/$/, ""))) {
+      return callback(null, true);
+    }
+    return callback(new Error("Origin not allowed by CORS"));
+  }
+}));
 app.use(express.json());
 
 app.get("/", (req, res) => {
