@@ -56,7 +56,7 @@ exports.getMeals = async (req, res) => {
 
 exports.getDailySummary = async (req, res) => {
   try {
-    const range = getDayRange(req.query.date);
+    const range = getDateRange(req.query.start, req.query.end);
     if (!range) return res.status(400).json({ message: "Invalid date" });
     const totals = await Meal.aggregate([
       { $match: { user: new mongoose.Types.ObjectId(req.userId), consumedAt: { $gte: range.start, $lt: range.end } } },
