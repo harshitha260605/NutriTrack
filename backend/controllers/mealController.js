@@ -4,20 +4,14 @@ const foods = require("../data/foods");
 const { getUtcDayRange } = require("../utils/date");
 
 const mealCategories = ["Breakfast", "Lunch", "Snacks", "Dinner"];
-const nutritionKeys = ["calories", "protein", "carbs", "fat", "fiber"];
+const { calculateNutrition, isValidServings } = require("../utils/nutrition");
 
 const getDayRange = getUtcDayRange;
-
-const makeNutrition = (food, servings) =>
-  Object.fromEntries(nutritionKeys.map((key) => [key, Number((food[key] * servings).toFixed(2))]));
-
-const validServings = (value) =>
-  typeof value === "number" && Number.isFinite(value) && value >= 0.25 && value <= 20;
 
 exports.createMeal = async (req, res) => {
   try {
     const { foodId, category, servings = 1, consumedAt } = req.body || {};
-    if (typeof foodId !== "string" || !mealCategories.includes(category) || !validServings(servings)) {
+    if (typeof foodId !== "string" || !mealCategories.includes(category) || !isValidServings(servings)) {
       return res.status(400).json({ message: "A valid food, meal category and serving quantity are required" });
     }
 
@@ -36,7 +30,7 @@ exports.createMeal = async (req, res) => {
       category,
       serving: food.serving,
       servings,
-      nutrition: makeNutrition(food, servings),
+      nutrition: calculateNutrition(food, servings),
       consumedAt: date
     });
     return res.status(201).json({ message: "Meal logged successfully", meal });
@@ -102,11 +96,11 @@ exports.updateMeal = async (req, res) => {
       meal.category = category;
     }
     if (servings !== undefined) {
-      if (!validServings(servings)) return res.status(400).json({ message: "Servings must be between 0.25 and 20" });
+      if (!isValidServings(servings)) return res.status(400).json({ message: "Servings must be between 0.25 and 20" });
       const food = foods.find((item) => item.id === meal.foodId);
       if (!food) return res.status(400).json({ message: "Food is no longer available" });
       meal.servings = servings;
-      meal.nutrition = makeNutrition(food, servings);
+      meal.nutrition = calculateNutrition(food, servings);
     }
     if (consumedAt !== undefined) {
       const date = new Date(consumedAt);
