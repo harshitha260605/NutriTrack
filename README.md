@@ -57,7 +57,7 @@ NutriTrack/
 4. The client sends the JWT in the Authorization header for protected meal requests.
 5. The authentication middleware verifies the token and attaches the user's ID to the request.
 6. Meal controllers validate input, calculate nutrition from the food catalogue, and save meals with the owning user ID.
-7. Daily summary requests aggregate the selected user's meals for the selected UTC calendar date.
+7. The client converts the selected local calendar day into explicit UTC start and end timestamps, so meal history and daily totals follow the user's timezone, including daylight-saving changes.
 
 ## API overview
 
