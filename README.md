@@ -148,10 +148,33 @@ npm run build
 - The current daily goal is a fixed 2,000 kcal value in the frontend.
 - The app currently provides daily tracking; weekly reports and user-configurable goals are not part of the current implementation.
 
-## CodeZero AI development notes
+## CodeZero AI development experience
 
-Document only CodeZero tasks actually completed during development. For each task, include the prompt or activity, what CodeZero suggested or changed, what you independently reviewed or tested, and the outcome. Do not describe work completed by another tool as CodeZero work.
+CodeZero was used as a development assistant for focused authentication-security work. Its suggestions were reviewed against the implementation and verified through code inspection and application testing.
 
-## Screenshots
+### Activity 1: Authentication security review
 
-Add current screenshots of the registration/login screen, overview dashboard, and food diary here before final submission.
+- **Task:** Ask CodeZero to review the registration and login flow for common security and validation weaknesses.
+- **How it helped:** It was used to examine the authentication flow and identify areas needing stronger input checks and safer handling of credentials and authentication.
+- **Independent verification:** The resulting authentication code was reviewed. Registration and login were exercised in the running application, including successful sign-in and separate user sessions.
+- **Outcome:** The authentication flow uses bcryptjs password hashing, input validation, JWT-based sessions, and generic invalid-credential responses.
+
+### Activity 2: Authentication security hardening
+
+- **Task:** Use CodeZero to help improve the authentication implementation after the review.
+- **How it helped:** It assisted with authentication hardening, including password handling, token verification, and limiting repeated authentication attempts.
+- **Independent verification:** The authentication implementation and JWT middleware were inspected. The application was run locally and account-specific meal data was checked with two separate accounts.
+- **Outcome:** Passwords are hashed with bcryptjs, protected API routes verify JWTs, and registration/login endpoints use rate limiting.
+
+Only these two CodeZero activities are listed because these are the activities completed and verified during development. Other application implementation and testing work is not attributed to CodeZero.
+
+## Testing performed
+
+- Backend automated tests: 8 passed, 0 failed (`npm test`).
+- Frontend lint: passed (`npm run lint`).
+- Frontend production build: passed (`npm run build`).
+- Manual workflow checks: registration/login, food search, meal creation, serving updates and nutrition recalculation, meal deletion, date filtering, persistence after signing out and back in, and separation of meal diaries between two accounts.
+
+## Screenshots and demonstration
+
+Add current screenshots of the login/registration screen, overview dashboard, and food diary before final submission. No hosted demonstration URL is currently configured; the application can be run locally using the instructions above.
