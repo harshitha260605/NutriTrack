@@ -49,6 +49,16 @@ function App() {
     return matchesSearch && matchesCategory
   }), [foods, search, categoryFilter])
 
+  useEffect(() => {
+    if (!filteredFoods.length) {
+      setSelectedFood('')
+      return
+    }
+    if (!filteredFoods.some((food) => food.id === selectedFood)) {
+      setSelectedFood(filteredFoods[0].id)
+    }
+  }, [filteredFoods, selectedFood])
+
   const loadDashboard = useCallback(async () => {
     if (!token) return
     try {
