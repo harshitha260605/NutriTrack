@@ -109,7 +109,7 @@ const foods = [
   ["roasted-chana","Roasted chana","Snacks","30 g",120,6,18,2,5],
   ["idli-sambar","Idli with sambar","Indian meals","2 idli + 1 cup sambar",280,11,52,3,7],
   ["curd-rice","Curd rice","Indian meals","1 cup (250 g)",250,7,42,6,2],
-  ["lemon-rice","Lemon rice","Indian meals","1 cup (200 g)",ುದ,5,42,8,2],
+  ["lemon-rice","Lemon rice","Indian meals","1 cup (200 g)",260,5,42,8,2],
   ["veg-pulao","Vegetable pulao","Indian meals","1 cup (200 g)",250,5,42,6,3],
   ["veg-biryani","Vegetable biryani","Indian meals","1 cup (200 g)",290,6,46,9,4],
   ["chicken-biryani","Chicken biryani","Indian meals","1 cup (250 g)",350,18,45,11,2],
