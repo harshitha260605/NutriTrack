@@ -1,19 +1,12 @@
 const mongoose = require("mongoose");
 const Meal = require("../models/Meal");
 const foods = require("../data/foods");
+const { getUtcDayRange } = require("../utils/date");
 
 const mealCategories = ["Breakfast", "Lunch", "Snacks", "Dinner"];
 const nutritionKeys = ["calories", "protein", "carbs", "fat", "fiber"];
 
-const getDayRange = (value) => {
-  const date = value ? new Date(value) : new Date();
-  if (Number.isNaN(date.getTime())) return null;
-  const start = new Date(date);
-  start.setHours(0, 0, 0, 0);
-  const end = new Date(start);
-  end.setDate(end.getDate() + 1);
-  return { start, end };
-};
+const getDayRange = getUtcDayRange;
 
 const makeNutrition = (food, servings) =>
   Object.fromEntries(nutritionKeys.map((key) => [key, Number((food[key] * servings).toFixed(2))]));
