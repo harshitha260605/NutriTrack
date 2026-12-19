@@ -1,24 +1,28 @@
-const DATE_ONLY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
-
-const getUtcDayRange = (value) => {
-  const input = value || new Date().toISOString().slice(0, 10);
-
-  if (typeof input !== "string" || !DATE_ONLY_PATTERN.test(input)) {
+const getDateRange = (startValue, endValue) => {
+  if (typeof startValue !== "string" || typeof endValue !== "string") {
     return null;
   }
 
-  const start = new Date(`${input}T00:00:00.000Z`);
+  const start = new Date(startValue);
+  const end = new Date(endValue);
+
   if (
     Number.isNaN(start.getTime()) ||
-    start.toISOString().slice(0, 10) !== input
+    Number.isNaN(end.getTime()) ||
+    start.toISOString() !== startValue ||
+    end.toISOString() !== endValue
   ) {
     return null;
   }
 
-  const end = new Date(start);
-  end.setUTCDate(end.getUTCDate() + 1);
+  const duration = end.getTime() - start.getTime();
+  const oneDay = 24 * 60 * 60 * 1000;
+
+  if (duration < 22 * 60 * 60 * 1000 || duration > 26 * 60 * 60 * 1000) {
+    return null;
+  }
 
   return { start, end };
 };
 
-module.exports = { getUtcDayRange };
+module.exports = { getDateRange };
