@@ -4,6 +4,8 @@ const helmet = require("helmet");
 require("dotenv").config();
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
+const foodRoutes = require("./routes/foodRoutes");
+const mealRoutes = require("./routes/mealRoutes");
 
 const app = express();
 
@@ -27,6 +29,8 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/foods", foodRoutes);
+app.use("/api/meals", mealRoutes);
 
 // Basic error-handling middleware for unhandled errors
 app.use((err, req, res, next) => {
