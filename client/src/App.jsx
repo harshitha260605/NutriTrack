@@ -1,23 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import './App.css'
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000'
-const today = () => new Date().toLocaleDateString('en-CA')
-const emptySummary = { calories: 0, protein: 0, carbs: 0, fat: 0, fiber: 0, mealCount: 0 }
+import { apiRequest as request } from './lib/api'
+import { getLocalDateString } from './lib/date'
 
-async function request(path, { token, ...options } = {}) {
-  const response = await fetch(`${API}${path}`, {
-    ...options,
-    headers: {
-      ...(options.body ? { 'Content-Type': 'application/json' } : {}),
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...options.headers,
-    },
-  })
-  const data = await response.json().catch(() => ({}))
-  if (!response.ok) throw new Error(data.message || 'Something went wrong. Please try again.')
-  return data
-}
+const emptySummary = { calories: 0, protein: 0, carbs: 0, fat: 0, fiber: 0, mealCount: 0 }
 
 function App() {
   const [session, setSession] = useState(() => {
