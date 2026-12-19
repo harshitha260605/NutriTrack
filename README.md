@@ -192,6 +192,10 @@ CodeZero was used as an AI development assistant during the initial NutriTrack b
 
 A larger prompt was submitted to continue NutriTrack development, but the CodeZero daily request limit was reached before the task could be completed. This is documented as an interrupted attempt, not as a completed development activity. The later application implementation and testing are not attributed to this interrupted request.
 
+### Work continued after the CodeZero limit
+
+After the CodeZero provider's daily request limit was reached, development continued with ChatGPT as a separate AI assistant. ChatGPT was used for further implementation guidance, debugging, code review, and testing support. The developer ran and tested the application independently. Work completed after the CodeZero limit is not attributed to CodeZero.
+
 ## Testing performed
 
 - Backend automated tests: 8 passed, 0 failed (`npm test`).
