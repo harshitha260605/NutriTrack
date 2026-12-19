@@ -1,4 +1,4 @@
-function AuthScreen({ authMode, setAuthMode, authForm, setAuthForm, handleAuth, busy, error }) {
+function AuthScreen({ authMode, setAuthMode, authForm, setAuthForm, handleAuth, busy, error, setError }) {
   const isLogin = authMode === "login";
 
   return (
@@ -71,7 +71,7 @@ function AuthScreen({ authMode, setAuthMode, authForm, setAuthForm, handleAuth, 
               type="button"
               onClick={() => {
                 setAuthMode(isLogin ? "register" : "login");
-                setAuthForm({ name: "", email: authForm.email, password: "" });
+                setError("");
               }}
             >
               {isLogin ? "Create one" : "Sign in"}
