@@ -1,8 +1,8 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "MERN nutrition tracking application with JWT authentication and daily meal logging.",
+  "main": "server.js",
   "scripts": {
     "test": "node --test",
     "start": "node server.js",
