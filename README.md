@@ -27,22 +27,20 @@ NutriTrack is a MERN-stack nutrition diary. Users can create an account, search 
 NutriTrack/
   backend/
     config/          MongoDB connection
-    controllers/     Request handlers and business logic
+    controllers/     Authentication, food, and meal logic
     data/            Curated food catalogue
-    middleware/      JWT authentication and rate limiting
-    models/           Mongoose schemas
+    middleware/      JWT protection and rate limiting
+    models/           User and meal schemas
     routes/           API route definitions
-    tests/            Node.js unit tests
-    utils/            Date and nutrition utilities
-    server.js          Express application entry point
+    tests/            Date, food catalogue, and nutrition tests
+    utils/            Date and nutrition helpers
+    server.js          Express entry point
   client/
+    public/            Static assets
     src/
-      components/      Reusable page components
-      lib/              API and date helpers
-      App.jsx           Frontend state and page composition
-      components/AuthScreen.jsx  Registration and login UI
-      lib/api.js         Shared API request helper
-      lib/date.js        Local calendar date helper
+      components/      Authentication screen
+      lib/              API and local-date helpers
+      App.jsx           Main application and dashboard
       App.css           Application styles
       index.css         Global styles
     index.html
