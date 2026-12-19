@@ -33,13 +33,18 @@ NutriTrack/
     models/           Mongoose schemas
     routes/           API route definitions
     tests/            Node.js unit tests
-    utils/             Shared date utilities
+    utils/            Date and nutrition utilities
     server.js          Express application entry point
   client/
     src/
-      App.jsx          Frontend state and page composition
-      App.css          Application styles
-      index.css        Global styles
+      components/      Reusable page components
+      lib/              API and date helpers
+      App.jsx           Frontend state and page composition
+      components/AuthScreen.jsx  Registration and login UI
+      lib/api.js         Shared API request helper
+      lib/date.js        Local calendar date helper
+      App.css           Application styles
+      index.css         Global styles
     index.html
     vite.config.js
 ```
