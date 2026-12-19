@@ -38,16 +38,6 @@ function App() {
     return matchesSearch && matchesCategory
   }), [foods, search, categoryFilter])
 
-  useEffect(() => {
-    if (!filteredFoods.length) {
-      setSelectedFood('')
-      return
-    }
-    if (!filteredFoods.some((food) => food.id === selectedFood)) {
-      setSelectedFood(filteredFoods[0].id)
-    }
-  }, [filteredFoods, selectedFood])
-
   const loadDashboard = useCallback(async () => {
     if (!token) return
     try {
@@ -78,7 +68,13 @@ function App() {
     }).catch((err) => setError(err.message))
   }, [])
 
-  useEffect(() => { loadDashboard() }, [loadDashboard])
+  useEffect(() => {
+    let cancelled = false
+    Promise.resolve().then(() => {
+      if (!cancelled) return loadDashboard()
+    })
+    return () => { cancelled = true }
+  }, [loadDashboard])
 
   async function handleAuth(event) {
     event.preventDefault()
@@ -99,7 +95,7 @@ function App() {
 
   async function addMeal(event) {
     event.preventDefault()
-    if (!selectedFood || !Number.isFinite(Number(servings)) || Number(servings) < 0.25 || Number(servings) > 20) {
+    if (!chosenFood || !Number.isFinite(Number(servings)) || Number(servings) < 0.25 || Number(servings) > 20) {
       setError('Choose a food and enter servings between 0.25 and 20.')
       return
     }
@@ -107,7 +103,7 @@ function App() {
     try {
       await request('/api/meals', {
         token, method: 'POST',
-        body: JSON.stringify({ foodId: selectedFood, category: mealCategory, servings: Number(servings) }),
+        body: JSON.stringify({ foodId: chosenFood.id, category: mealCategory, servings: Number(servings) }),
       })
       setNotice('Meal added to your diary.')
       setServings('1')
@@ -141,7 +137,7 @@ function App() {
     } catch (err) { setError(err.message) }
   }
 
-  const chosenFood = foods.find((food) => food.id === selectedFood)
+  const chosenFood = filteredFoods.find((food) => food.id === selectedFood) || filteredFoods[0]
   const categories = ['All', 'Breakfast', 'Grains', 'Protein', 'Dairy', 'Vegetables', 'Fruits', 'Nuts', 'Snacks', 'Indian meals', 'Sides', 'Beverages']
 
   if (!session) {
